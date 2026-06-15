@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Squiggly Borders </title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <nav class="topnav" aria-label="Extension header">
+      <div class="brand">Sketchy Web</div>
+    </nav>
+
+    <main>
+      <div class="card">
+        <div class="toggle-row">
+          <label class="toggle-label" for="toggle-borders">Squiggly Borders</label>
+          <div class="toggle">
+            <input type="checkbox" id="toggle-borders" />
+            <span class="toggle-ui" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="toggle-label" for="toggle-font">Override Font</label>
+          <div class="toggle">
+            <input type="checkbox" id="toggle-font" />
+            <span class="toggle-ui" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Custom Font Configuration Section -->
+        <div class="font-block" id="fontSection">
+          <span class="field-label" id="fontSelectLabel">Primary Font</span>
+          <div class="select-wrap">
+            <select id="font-select" aria-labelledby="fontSelectLabel">
+              <option value="comic">Comic Sans MS</option>
+              <option value="caveat">Caveat</option>
+              <option value="chalkboard">Chalkboard SE</option>
+              <option value="marker">Marker Felt</option>
+              <option value="bradley">Bradley Hand</option>
+              <option value="noteworthy">Noteworthy</option>
+            <!--TODO: Add more fonts later-->
+            </select>
+            <svg class="chev" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+              <path fill="currentColor" d="M7 10l5 5 5-5H7z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Browser Capability Status Card -->
+      <div class="card status-card status-card--shape" id="borderShapeStatus" aria-live="polite">
+        <div class="status-row">
+          <p class="status-text" id="borderShapeStatusText">Checking browser support...</p>
+          <span class="status-icon-svg" id="borderShapeGlyph" aria-hidden="true"></span>
+        </div>
+      </div>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

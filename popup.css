@@ -1,0 +1,351 @@
+/* Design Tokens */
+:root {
+  --background: #f8fafc;
+  --card-bg: #ffffff;
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  
+  --border: #e2e8f0;
+  --border-focus: #cbd5e1;
+  
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #e0e7ff;
+  --primary-border: #c7d2fe;
+  
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  
+  /* Success State colors */
+  --success-bg: #f0fdf4;
+  --success-border: #bbf7d0;
+  --success-color: #16a34a;
+  --success-text: #166534;
+
+  /* Warning State colors */
+  --warning-bg: #fffbeb;
+  --warning-border: #fef3c7;
+  --warning-color: #d97706;
+  --warning-text: #92400e;
+
+  /* Error State colors */
+  --error-bg: #fef2f2;
+  --error-border: #fee2e2;
+  --error-color: #dc2626;
+  --error-text: #991b1b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  width: 320px;
+  padding: 16px;
+}
+
+/* Header bar */
+.topnav {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.brand {
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Clean Panels */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+  position: relative;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.toggle-row {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.toggle-row + .toggle-row {
+  border-top: 1px solid var(--border);
+}
+
+.toggle-label {
+  color: var(--text-primary);
+  cursor: pointer;
+  flex: 1;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 10px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-ui);
+  display: inline-block;
+  margin-left: 8px;
+  vertical-align: middle;
+  font-weight: bold;
+}
+
+/* Custom Standard Switches */
+.toggle {
+  flex-shrink: 0;
+  height: 24px;
+  position: relative;
+  width: 44px;
+}
+
+.toggle input {
+  cursor: pointer;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+  z-index: 2;
+}
+
+.toggle-ui {
+  background: var(--border);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  display: block;
+  height: 100%;
+  pointer-events: none;
+  position: relative;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  width: 100%;
+}
+
+.toggle-ui::after {
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  content: "";
+  height: 18px;
+  left: 2px;
+  margin-top: -9px;
+  position: absolute;
+  top: 50%;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 18px;
+}
+
+.toggle input:checked + .toggle-ui {
+  background: var(--primary);
+}
+
+.toggle input:checked + .toggle-ui::after {
+  transform: translateX(20px);
+}
+
+.toggle input:focus-visible + .toggle-ui {
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary-light);
+}
+
+/* Font configuration subsection */
+.font-block {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.font-block[hidden] {
+  display: none !important;
+}
+
+.field-label {
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+select {
+  appearance: none;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 36px 10px 12px;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+  outline: none;
+}
+
+.select-wrap .chev {
+  color: var(--text-secondary);
+  display: block;
+  height: 20px;
+  pointer-events: none;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+}
+
+.custom-field {
+  margin-top: 8px;
+}
+
+.custom-field[hidden] {
+  display: none !important;
+}
+
+.custom-field label {
+  color: var(--text-secondary);
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.custom-field input {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  padding: 10px 12px;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.custom-field input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+  outline: none;
+}
+
+/* Status Cards */
+.status-card {
+  padding: 12px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.status-row {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.status-text {
+  color: var(--text-primary);
+  flex: 1;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  min-width: 0;
+}
+
+.status-icon-svg {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+.status-icon-svg svg {
+  display: block;
+  height: 24px;
+  width: 24px;
+}
+
+/* Color codes for specific support tiers */
+.status-card--shape {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+.status-card--shape .status-icon-svg {
+  color: var(--success-color);
+}
+.status-card--shape .status-text {
+  color: var(--success-text);
+}
+
+.status-card--polygon {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+.status-card--polygon .status-icon-svg {
+  color: var(--warning-color);
+}
+.status-card--polygon .status-text {
+  color: var(--warning-text);
+}
+
+.status-card--none {
+  background: var(--error-bg);
+  border-color: var(--error-border);
+}
+.status-card--none .status-icon-svg {
+  color: var(--error-color);
+}
+.status-card--none .status-text {
+  color: var(--error-text);
+}
